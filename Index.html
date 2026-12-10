@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meet Claude</title>
+<meta name="claude:search" content="A single-page landing site introducing Claude, with an example chat, four feature cards, an about section and buttons linking to claude.ai. Soft blue-gray design.">
+<meta name="description" content="Claude is an AI assistant made by Anthropic for writing, learning, coding and thinking things through.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f7fb;--surface:#fff;--ink:#17233b;--muted:#56627a;--blue:#2f55c8;--blue-dark:#24439f;--tint:#e3e9f8;--line:#d5dceb}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 Figtree,system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1}
+h1{font-size:clamp(3rem,8vw,5.5rem);letter-spacing:-.03em;margin-bottom:20px}
+h2{font-size:clamp(1.9rem,4vw,2.75rem);letter-spacing:-.02em;margin-bottom:16px}
+h3{font-size:1.35rem;margin-bottom:8px}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid #e0a43b;outline-offset:3px}
+.wrap{width:min(1100px,100% - 40px);margin-inline:auto}
+
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;flex-wrap:wrap}
+.logo{font-size:1.6rem;font-weight:700;text-decoration:none}
+nav{display:flex;align-items:center;gap:28px}
+nav a:not(.btn){text-decoration:none;color:var(--muted);font-weight:500}
+nav a:not(.btn):hover{color:var(--ink)}
+.menu{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:8px 14px;font:600 1rem Figtree,system-ui,sans-serif;color:var(--ink);cursor:pointer}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;border:2px solid var(--blue);background:var(--blue);color:#fff;font-weight:600;text-decoration:none}
+.btn:hover{background:var(--blue-dark);border-color:var(--blue-dark)}
+.btn.ghost{background:transparent;color:var(--blue)}
+.btn.ghost:hover{background:var(--tint)}
+.btn.small{min-height:44px;padding:0 20px}
+.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+
+section{padding:96px 0}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.lead{font-size:1.25rem;color:var(--muted);max-width:34ch}
+.chat{background:var(--tint);border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.msg{padding:14px 18px;border-radius:18px;max-width:88%}
+.you{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:4px}
+.claude{background:var(--surface);border-bottom-left-radius:4px}
+
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px}
+.card p{color:var(--muted)}
+
+.about{background:var(--ink);color:#fff;text-align:center}
+.about p{max-width:62ch;margin:0 auto 32px;color:#ccd5e8}
+.about .btn{background:#fff;border-color:#fff;color:var(--ink)}
+.about .btn:hover{background:var(--tint)}
+
+footer{padding:40px 0;color:var(--muted);font-size:.95rem}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.links{display:flex;gap:22px;flex-wrap:wrap}
+
+@media (max-width:900px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:700px){
+  .menu{display:block}
+  nav{display:none;width:100%;flex-direction:column;align-items:stretch;gap:14px;padding-bottom:18px}
+  nav.open{display:flex}
+  section{padding:64px 0}
+}
+@media (max-width:520px){.grid{grid-template-columns:1fr}.actions .btn{width:100%}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#home">Claude</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="#home">Home</a>
+      <a href="#features">Features</a>
+      <a href="#about">About</a>
+      <a class="btn small" href="https://claude.ai" target="_blank" rel="noopener">Try Claude</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="home">
+    <div class="wrap hero">
+      <div>
+        <h1>Meet Claude</h1>
+        <p class="lead">An AI assistant from Anthropic that helps you write, learn, code and think things through.</p>
+        <div class="actions">
+          <a class="btn" href="https://claude.ai" target="_blank" rel="noopener">Start chatting with Claude</a>
+          <a class="btn ghost" href="#features">Learn more</a>
+        </div>
+      </div>
+      <div class="chat" aria-label="Example conversation">
+        <p class="msg you">I have an exam Friday and five chapters to review. Where do I start?</p>
+        <p class="msg claude">Start with a quick self-test on all five. It shows which chapters need the most time, and we can plan the week around those.</p>
+        <p class="msg you">Okay, quiz me.</p>
+        <p class="msg claude">Sure. Which subject is it, and what does chapter one cover?</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>What Claude is like to work with</h2>
+      <div class="grid">
+        <article class="card"><h3>Fast</h3><p>Get a first draft, a summary or an explanation while the question is still fresh.</p></article>
+        <article class="card"><h3>Helpful</h3><p>Ask follow-ups, share details and shape the answer until it fits what you need.</p></article>
+        <article class="card"><h3>Safe</h3><p>Built with a focus on being honest and avoiding harm. It can still make mistakes, so check what matters.</p></article>
+        <article class="card"><h3>Creative</h3><p>Brainstorm story ideas, game mechanics, names and fresh angles on a stuck problem.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="wrap">
+      <h2>Why Claude?</h2>
+      <p>Claude is made by Anthropic, an AI safety and research company. You can talk to it in everyday language, whether you are debugging a script, polishing an essay or learning something new.</p>
+      <a class="btn" href="https://claude.ai" target="_blank" rel="noopener">Try Claude now</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p>© <span id="year">2026</span> Claude showcase page. Not an official Anthropic website.</p>
+    <div class="links">
+      <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a>
+      <a href="https://www.anthropic.com" target="_blank" rel="noopener">Anthropic</a>
+      <a href="https://support.claude.com" target="_blank" rel="noopener">Help Center</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const menu = document.querySelector('.menu');
+const nav = document.getElementById('nav');
+function setMenu(open) {
+  nav.classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', open);
+}
+menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
